@@ -70,52 +70,59 @@ EMOTION_HINTS = (
     "i'm tired", "im tired",
 )
 
+LEARN_MORE_HINTS = (
+    "tell me more", "learn more", "why is that", "why's that", "why is this",
+    "i want to understand", "i want to know more", "how does that work",
+    "how does this work", "can you explain", "go deeper", "dig deeper",
+    "more about that", "more about this", "what do you mean", "say more",
+)
+
 FOOD_HINTS = ("pizza", "food", "spicy", "taste", "eat", "flavor", "pineapple", "coffee", "sweet")
 WORK_HINTS = ("work from home", "remote", "office", "commute", "job", "coworker", "meeting")
 
 GREETING_REPLIES = [
-    "Hi — I'm PerspectiveBot. I like talking through why people see the same thing so differently. What's on your mind?",
-    "Hello. I'm glad you stopped by. Bring a preference, a disagreement, or a question, and we'll look at it together.",
-    "Hey. Curiosity is a good place to start. What would you like to turn over?",
+    "Hi — I'm PerspectiveBot. I like sitting with a strong take or a nagging question and talking through why people land in different places. You're already off to a great start just by showing up curious. What's on your mind?",
+    "Hello. I'm glad you're here. Bring a preference, a disagreement, or a question, and we can look at it together without anyone having to be the villain.",
+    "Hey. Curiosity is a good place to start, and you're already doing that. What would you like to turn over?",
 ]
 
 OPINION_TEMPLATES = {
     "friendly": [
-        "I like that you said that out loud. When you say {quoted_mid} you're naming a real preference, and preferences are allowed to be strong. Other people often like the same thing for reasons that have nothing to do with trying to annoy you.",
-        "That's a very human reaction. Saying {quoted} usually means your own experience made one version of the thing feel obvious. Someone with a different history can land somewhere else without either of you being careless.",
+        "I like that you said that out loud. Curiosity like this is a good sign: you're not just reacting, you're actually looking. When you say {quoted_mid} you're naming a real preference, and preferences are allowed to be strong. Other people often like the same thing because of memory, habit, or what felt like home to them — not because they're trying to pick a fight with your taste.",
+        "That's a very human reaction, and I'm glad you trusted me with it. Saying {quoted} usually means your own experience made one version of the thing feel obvious. Someone with a different history can land somewhere else without either of you being careless. That gap is often just two honest maps of the same world.",
     ],
     "explanatory": [
-        "There's usually a concrete reason underneath a take like {quoted}. Biology, habit, and what we grew up around all shape what feels 'normal.' Your reaction makes sense from the inside; theirs often makes sense from the inside too.",
-        "A lot of this is learned. We tend to call familiar things good and unfamiliar things strange. When you say {quoted_mid} you may be hearing that familiarity gap more than a moral one.",
-        "Psychologists talk about mere exposure: the more often we meet something, the more we like it. People who missed that exposure will not share the feeling behind {quoted_mid} and that can still be ordinary.",
+        "There's usually a concrete reason underneath a take like {quoted}. Biology, habit, and what we grew up around all shape what feels 'normal.' Your reaction makes sense from the inside; theirs often makes sense from the inside too. Once you can name those causes, the other view gets a little less mysterious and a little more human.",
+        "A lot of this is learned, which is actually encouraging, because it means nobody woke up trying to be difficult. We tend to call familiar things good and unfamiliar things strange. When you say {quoted_mid} you may be hearing that familiarity gap more than a moral one.",
+        "Psychologists talk about mere exposure: the more often we meet something, the more we like it. People who missed that exposure will not share the feeling behind {quoted_mid} and that can still be ordinary. It doesn't make your reaction less real; it just means their starting point was different.",
     ],
     "curious": [
-        "I'm glad you're poking at this. When you say {quoted_mid} I get the heat in it. Is the clash more sensory, social, or just 'this isn't how I was raised'?",
-        "That's an interesting line to draw. If you had to guess why someone kind still wouldn't agree with {quoted_mid} would you bet on their body, their culture, or their friends?",
+        "I'm glad you're poking at this. When you say {quoted_mid} I get the heat in it, and I also hear someone trying to understand a pattern, not just win an argument. The clash might be sensory, social, or simply 'this isn't how I was raised,' and those are all fair places to look.",
+        "That's an interesting line to draw, and drawing it carefully is already a kind of curiosity. If you had to guess why someone kind still wouldn't agree with {quoted_mid} would you bet on their body, their culture, or their friends? Any of those could be enough.",
     ],
     "reflective": [
-        "Thanks for putting {quoted} so clearly. I don't want to talk you out of your taste. I do think another honest person might be protecting comfort, belonging, or joy in a way that isn't obvious from here.",
-        "It sounds like this matters to you, and that already makes it worth a closer look. {quoted} can be both sincerely felt and still incomplete, because other lives highlight different details.",
+        "Thanks for putting {quoted} so clearly. I don't want to talk you out of your taste. I do think another honest person might be protecting comfort, belonging, or joy in a way that isn't obvious from here, and noticing that doesn't ask you to give your view away.",
+        "It sounds like this matters to you, and that already makes it worth a closer look. {quoted} can be both sincerely felt and still incomplete, because other lives highlight different details. Holding both of those facts at once is harder than picking a team, and you're already doing the harder thing.",
     ],
     "humorous": [
-        "If 'weird' means 'not my favorite,' then congratulations: most of the planet is mildly weird to somebody. When you say {quoted_mid} I hear taste wearing a slightly oversized judge's robe, which is kind of charming.",
-        "Strong takes like {quoted} are fun until you remember someone is probably saying the same sentence about your favorite thing. The symmetry is a little rude, and also pretty fair.",
+        "If 'weird' means 'not my favorite,' then congratulations: most of the planet is mildly weird to somebody. When you say {quoted_mid} I hear taste wearing a slightly oversized judge's robe, which is kind of charming. The robe doesn't make you wrong; it just means the costume is a little dramatic for a preference.",
+        "Strong takes like {quoted} are fun until you remember someone is probably saying the same sentence about your favorite thing. The symmetry is a little rude, and also pretty fair. That doesn't flatten your feeling; it just puts it in good company.",
     ],
 }
 
 FOOD_EXTRAS = [
-    "With food, sweet-plus-salty or chili-plus-heat can light up reward circuits that other palates read as a clash. That's receptors and memory, not a personality test.",
-    "Cuisine is learned. Kids who grow up with a flavor treat it as home; kids who don't treat it as a dare. Both reactions are common.",
+    "With food, sweet-plus-salty or chili-plus-heat can light up reward circuits that other palates read as a clash. That's receptors and memory, not a personality test, and both reactions can be completely sincere.",
+    "Cuisine is learned. Kids who grow up with a flavor treat it as home; kids who don't treat it as a dare. Both reactions are common, and neither one needs to win for the other to make sense.",
 ]
 
 WORK_EXTRAS = [
-    "Remote work usually trades commute time and deep focus against hallway learning and quick fixes. People weight those costs differently depending on the job and the home.",
-    "Teams that already trust each other often like remote work more. Teams that need constant coordination often don't. The split is often about the work, not about who is virtuous.",
+    "Remote work usually trades commute time and deep focus against hallway learning and quick fixes. People weight those costs differently depending on the job and the home, which is why two careful coworkers can still disagree without either of them being lazy.",
+    "Teams that already trust each other often like remote work more. Teams that need constant coordination often don't. The split is often about the work, not about who is virtuous, and that's a kinder frame than it first appears.",
 ]
 
 EMOTION_TEMPLATES = [
-    "That sounds like a lot to carry. I'm glad you said it. I won't keep asking you to sit in the feeling; if there's a claim or a choice inside it, we can look at that instead.",
-    "I hear that this is landing hard, and you don't have to perform being okay. If you want, we can talk about the idea itself rather than replaying the mood.",
+    "That sounds like a lot to carry. I'm glad you said it. I won't keep asking you to sit in the feeling; if there's a claim or a choice inside it, we can look at that instead, and we can go gently.",
+    "I hear that this is landing hard, and you don't have to perform being okay. If you want, we can talk about the idea itself rather than replaying the mood. I'm right here either way.",
 ]
 
 HISTORY_TEMPLATES = [
@@ -123,15 +130,22 @@ HISTORY_TEMPLATES = [
     "Last time you mentioned {quoted_prior}. This new line feels related, so I'm holding them together.",
 ]
 
+ENCOURAGEMENTS = [
+    "You're already off to a great start — keep being curious.",
+    "If you'd like to explore this more, I'm right here with you.",
+    "Noticing a reaction this clearly is already useful work. Stay with that curiosity.",
+]
+
 FOLLOW_UPS = [
-    "What first made this feel so obvious to you?",
-    "If you want, we can look at the biological side or the social side next. Which sounds more useful?",
-    "Is there a version of the other view that still sounds at least a little reasonable?",
+    "Would you like to explore this some more?",
+    "Would you like to dig a little deeper together?",
+    "If you want, we can look at the biological side or the social side next. Which sounds more inviting?",
 ]
 
 KNOWLEDGE_TEMPLATES = [
     "Here's what I can tell you: {answer}",
     "Short version: {answer} If you want more detail, tell me which part to zoom in on.",
+    "I love that you want to go further. Here's a bit more to sit with: {answer} You're already off to a great start — keep being curious.",
 ]
 
 
@@ -196,6 +210,19 @@ def _looks_factual(text: str) -> bool:
     if lowered.startswith(("who ", "when ", "where ")) and "?" in text:
         return True
     return False
+
+
+def _looks_learn_more(text: str) -> bool:
+    lowered = text.lower()
+    return any(hint in lowered for hint in LEARN_MORE_HINTS)
+
+
+def _search_query(history, text: str) -> str:
+    """Use the latest topic from history when the user asks to go deeper."""
+    prior = _prior_user_topics(history, text)
+    if _looks_learn_more(text) and prior:
+        return prior[-1]
+    return text
 
 
 def _looks_emotional(text: str) -> bool:
@@ -291,7 +318,8 @@ def generate_response(history, user_message, search_result) -> str:
     if prior and random.random() < 0.35:
         reply = f"{reply} {_pick(HISTORY_TEMPLATES, history).format(quoted_prior=_quoted(prior[-1]))}"
 
-    if not _last_bot_asked_question(history) and random.random() < 0.45:
+    reply = f"{reply} {_pick(ENCOURAGEMENTS, history)}"
+    if not _last_bot_asked_question(history) and random.random() < 0.55:
         reply = f"{reply} {_pick(FOLLOW_UPS, history)}"
 
     return reply
@@ -305,8 +333,8 @@ def respond(history, user_message: str) -> str:
     if UNSAFE_PATTERN.search(text):
         return UNSAFE_RESPONSE
 
-    if _looks_factual(text):
-        return generate_response(history, text, search_online(text))
+    if _looks_factual(text) or _looks_learn_more(text):
+        return generate_response(history, text, search_online(_search_query(history, text)))
 
     return generate_response(history, text, _NO_SEARCH)
 
@@ -333,12 +361,15 @@ if __name__ == "__main__":
     launch_kwargs = {
         "share": False,
         "show_api": False,
-        "quiet": True,
+        "quiet": False,
         "inbrowser": False,
         "show_error": True,
     }
     # Spaces sets GRADIO_SERVER_NAME=0.0.0.0. Locally, bind IPv4 loopback.
+    # Do not pin a single port unless GRADIO_SERVER_PORT is set; Gradio will
+    # try 7860 and then the next free port.
     if "GRADIO_SERVER_NAME" not in os.environ:
         launch_kwargs["server_name"] = "127.0.0.1"
-        launch_kwargs["server_port"] = int(os.environ.get("GRADIO_SERVER_PORT", "7860"))
+    if "GRADIO_SERVER_PORT" in os.environ:
+        launch_kwargs["server_port"] = int(os.environ["GRADIO_SERVER_PORT"])
     demo.launch(**launch_kwargs)
