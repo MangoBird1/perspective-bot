@@ -1,14 +1,16 @@
 # PerspectiveBot
 
-PerspectiveBot is a multi-turn Gradio chatbot that explains why people
-disagree. It keeps short-term memory in the session, varies tone and
-sentence shape, and can later use a search hook for facts.
+PerspectiveBot is a warm, multi-turn Gradio chatbot that helps people explore
+why others see things differently. It keeps short-term memory in the session,
+quotes the user's wording when it restates it, and can later use a search hook
+for facts.
 
 ## Features
 
 - Multi-turn session memory (not saved to disk)
-- Varied styles: straightforward, explanatory, analytical, curious, humorous
+- Warm, supportive tone with varied styles: friendly, curious, explanatory, reflective, humorous
 - Quoted references whenever the bot repeats the user's wording
+- Trailing punctuation is stripped from quoted user text so the bot's sentence still reads cleanly
 - Real explanations (biology, culture, psychology, preference) instead of looping reflection
 - A `search_online()` hook for factual questions (returns None until you connect an API)
 - A keyword safety check for harm, violence, or illegal activity
@@ -18,14 +20,14 @@ sentence shape, and can later use a search hook for facts.
 1. Each browser session keeps chat history and passes it into `respond()`.
 2. Unsafe messages get a fixed safety reply.
 3. Factual questions call `search_online()`. Data is summarized and cited when sources exist. `None` produces: "Hmm, that's a great point. You've stumped me! I currently don't know."
-4. Opinions get an acknowledgment, an explanation, and only sometimes a follow-up question.
-5. If the bot restates your words, those words appear in quotation marks.
+4. Opinions get a warm acknowledgment, an explanation, and only sometimes a follow-up question.
+5. If the bot restates your words, those words appear in quotation marks. Trailing `.` `!` `?` is removed, and a comma is placed inside the quotes when the quote sits mid-sentence.
 
 ## Connect `search_online()` to a real API
 
-Edit `search_online()` in `app.py`. Return a string or a dict such as
-`{"answer": "...", "sources": [{"title": "...", "url": "..."}]}`.
-You can call Bing, Google, Wikipedia, or another API there.
+Edit `search_online()` in `app.py`. Keep the function name and return either a
+string or a dict such as `{"answer": "...", "sources": [{"title": "...", "url": "..."}]}`.
+You can call Bing, Google, or another search API there. Until that is wired, factual questions use the "stumped me" fallback.
 
 ## Run locally
 
@@ -35,6 +37,7 @@ python app.py
 ```
 
 Then open the local Gradio URL printed in the terminal (usually `http://127.0.0.1:7860`).
+Analytics are disabled so the first browser load stays local and light.
 
 Optional: create a virtual environment first:
 

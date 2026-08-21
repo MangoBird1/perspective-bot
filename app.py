@@ -1,5 +1,8 @@
+import os
 import random
 import re
+
+os.environ.setdefault("GRADIO_ANALYTICS_ENABLED", "False")
 
 import gradio as gr
 
@@ -64,73 +67,71 @@ STRONG_OPINION_HINTS = (
 EMOTION_HINTS = (
     "i'm sad", "im sad", "i am sad", "anxious", "stressed", "lonely",
     "angry", "frustrated", "scared", "overwhelmed", "depressed",
-    "i'm tired", "im tired", "i hate my life",
+    "i'm tired", "im tired",
 )
 
 FOOD_HINTS = ("pizza", "food", "spicy", "taste", "eat", "flavor", "pineapple", "coffee", "sweet")
 WORK_HINTS = ("work from home", "remote", "office", "commute", "job", "coworker", "meeting")
 
 GREETING_REPLIES = [
-    "Hi. I'm PerspectiveBot. Bring a strong take or a factual question and I'll try to be useful.",
-    "Hello. I can explain why people split on a topic, or look up a fact once search is connected. What do you want to talk about?",
-    "Hey. If you have an opinion, I'll try to explain the other side without turning it into a therapy session.",
+    "Hi — I'm PerspectiveBot. I like talking through why people see the same thing so differently. What's on your mind?",
+    "Hello. I'm glad you stopped by. Bring a preference, a disagreement, or a question, and we'll look at it together.",
+    "Hey. Curiosity is a good place to start. What would you like to turn over?",
 ]
 
-# Each style uses a different shape: short/direct, longer explanation, joke, question, analysis.
 OPINION_TEMPLATES = {
-    "straightforward": [
-        "That's a preference, not a law of nature. When you say {quoted}, you're reporting what your senses and habits reward. Other people are running a different reward map.",
-        "Fair. {quoted} is a clean way to state your taste. The usual explanation is exposure: we call familiar things normal and unfamiliar things strange.",
+    "friendly": [
+        "I like that you said that out loud. When you say {quoted_mid} you're naming a real preference, and preferences are allowed to be strong. Other people often like the same thing for reasons that have nothing to do with trying to annoy you.",
+        "That's a very human reaction. Saying {quoted} usually means your own experience made one version of the thing feel obvious. Someone with a different history can land somewhere else without either of you being careless.",
     ],
     "explanatory": [
-        "Biology and culture both show up here. Palates, habits, and what you grew up eating shape what feels 'right.' When you say {quoted}, you're describing that wiring, not a defect in everyone else.",
-        "Groups often treat taste as morality because shared likes are a fast way to mark who is in the group. Saying {quoted} does that social job even if you meant it as a joke.",
-        "A common mechanism is mere exposure: the more often you meet something, the more you like it. People who missed that exposure will hear {quoted} and simply not share the feeling.",
-    ],
-    "analytical": [
-        "Two different questions get mixed together: 'Do I enjoy this?' and 'Is it reasonable that anyone enjoys this?' The first is personal. The second needs a cause. Culture, biology, and habit can all produce a yes even when you would say {quoted}.",
-        "Split the claim into description and judgment. Description: you don't like it. Judgment: people who do like it are doing something wrong. The jump from the first to {quoted} is the part that usually doesn't hold.",
+        "There's usually a concrete reason underneath a take like {quoted}. Biology, habit, and what we grew up around all shape what feels 'normal.' Your reaction makes sense from the inside; theirs often makes sense from the inside too.",
+        "A lot of this is learned. We tend to call familiar things good and unfamiliar things strange. When you say {quoted_mid} you may be hearing that familiarity gap more than a moral one.",
+        "Psychologists talk about mere exposure: the more often we meet something, the more we like it. People who missed that exposure will not share the feeling behind {quoted_mid} and that can still be ordinary.",
     ],
     "curious": [
-        "I get the reaction. Before calling it weird, it's worth asking which part is doing the work: the sensory clash, the social signal, or the idea that your baseline should be universal. Which of those is behind {quoted}?",
-        "What would change your mind: a biological reason, a cultural one, or just trying the thing in a better version? You said {quoted}, so I'm asking which kind of evidence you'd actually accept.",
+        "I'm glad you're poking at this. When you say {quoted_mid} I get the heat in it. Is the clash more sensory, social, or just 'this isn't how I was raised'?",
+        "That's an interesting line to draw. If you had to guess why someone kind still wouldn't agree with {quoted_mid} would you bet on their body, their culture, or their friends?",
+    ],
+    "reflective": [
+        "Thanks for putting {quoted} so clearly. I don't want to talk you out of your taste. I do think another honest person might be protecting comfort, belonging, or joy in a way that isn't obvious from here.",
+        "It sounds like this matters to you, and that already makes it worth a closer look. {quoted} can be both sincerely felt and still incomplete, because other lives highlight different details.",
     ],
     "humorous": [
-        "If 'weird' means 'not my favorite,' then yes, huge crowds of people are walking around being tragically not-you. When you say {quoted}, that's mostly taste wearing a judge's robe.",
-        "Strong takes like {quoted} are fun until you remember that someone else is probably saying the same sentence about your favorite thing. The math is uncomfortably fair.",
+        "If 'weird' means 'not my favorite,' then congratulations: most of the planet is mildly weird to somebody. When you say {quoted_mid} I hear taste wearing a slightly oversized judge's robe, which is kind of charming.",
+        "Strong takes like {quoted} are fun until you remember someone is probably saying the same sentence about your favorite thing. The symmetry is a little rude, and also pretty fair.",
     ],
 }
 
 FOOD_EXTRAS = [
-    "On food specifically, sweet-plus-salty or chili-plus-pain can hit reward circuits that other palates read as a clash. That isn't a character flaw; it's receptor density plus memory.",
-    "Cuisine is learned. Kids who grow up with a flavor treat it as home. Kids who don't treat it as a dare. Both reactions are ordinary.",
+    "With food, sweet-plus-salty or chili-plus-heat can light up reward circuits that other palates read as a clash. That's receptors and memory, not a personality test.",
+    "Cuisine is learned. Kids who grow up with a flavor treat it as home; kids who don't treat it as a dare. Both reactions are common.",
 ]
 
 WORK_EXTRAS = [
-    "Remote work usually trades commute and deep-focus time against informal learning and quick hallway fixes. People weight those costs differently depending on their job and their home.",
-    "Teams with high trust tend to like remote work more. Teams that need constant coordination tend to hate it. The disagreement is often about the work, not about virtue.",
+    "Remote work usually trades commute time and deep focus against hallway learning and quick fixes. People weight those costs differently depending on the job and the home.",
+    "Teams that already trust each other often like remote work more. Teams that need constant coordination often don't. The split is often about the work, not about who is virtuous.",
 ]
 
 EMOTION_TEMPLATES = [
-    "That sounds heavy. I'm not going to keep asking you to sit with the feeling. If there's a claim or a choice inside it, we can look at that instead.",
-    "I hear that this is landing hard. I can talk through the idea, but I'm not a stand-in for a person who knows you. What part of it do you want explained, not just mirrored?",
+    "That sounds like a lot to carry. I'm glad you said it. I won't keep asking you to sit in the feeling; if there's a claim or a choice inside it, we can look at that instead.",
+    "I hear that this is landing hard, and you don't have to perform being okay. If you want, we can talk about the idea itself rather than replaying the mood.",
 ]
 
 HISTORY_TEMPLATES = [
-    "Last time you said {quoted_prior}. This new line sounds like you're applying a similar standard in a new place.",
-    "You earlier said {quoted_prior}. I'll treat this as a continuation, not a restart.",
+    "Earlier you said {quoted_prior}. I'll treat this as part of the same thread, not a brand-new argument.",
+    "Last time you mentioned {quoted_prior}. This new line feels related, so I'm holding them together.",
 ]
 
 FOLLOW_UPS = [
-    "Was this more about the thing itself, or about the kind of person who likes it?",
-    "Do you want the biological explanation or the social one next?",
-    "What would count as a decent reason for the other side?",
+    "What first made this feel so obvious to you?",
+    "If you want, we can look at the biological side or the social side next. Which sounds more useful?",
+    "Is there a version of the other view that still sounds at least a little reasonable?",
 ]
 
 KNOWLEDGE_TEMPLATES = [
-    "Here's a concise take: {answer}",
-    "{answer}",
-    "Short version: {answer} If that still feels incomplete, say what detail you want next.",
+    "Here's what I can tell you: {answer}",
+    "Short version: {answer} If you want more detail, tell me which part to zoom in on.",
 ]
 
 
@@ -146,9 +147,19 @@ def _clip(text: str, max_words: int = 16) -> str:
     return " ".join(words[:max_words]) + "..."
 
 
+def _quote_core(text: str) -> str:
+    """Copied user wording, with trailing sentence punctuation removed."""
+    return re.sub(r"[.!?;:…]+$", "", _clip(text)).strip()
+
+
 def _quoted(text: str) -> str:
-    """Always quote copied user wording so the reference is explicit."""
-    return f"“{_clip(text)}”"
+    """Quoted user wording for use before a period, question mark, or space."""
+    return f"“{_quote_core(text)}”"
+
+
+def _quoted_mid(text: str) -> str:
+    """Quoted user wording mid-sentence: comma lives inside the quotes."""
+    return f"“{_quote_core(text)},”"
 
 
 def _prior_user_topics(history, current: str) -> list[str]:
@@ -251,6 +262,7 @@ def generate_response(history, user_message, search_result) -> str:
 
     text = (user_message or "").strip()
     quoted = _quoted(text)
+    quoted_mid = _quoted_mid(text)
     prior = _prior_user_topics(history, text)
 
     if search_result is not _NO_SEARCH:
@@ -268,17 +280,18 @@ def generate_response(history, user_message, search_result) -> str:
         return _pick(EMOTION_TEMPLATES, history)
 
     style = _pick(list(OPINION_TEMPLATES), history)
-    reply = _pick(OPINION_TEMPLATES[style], history).format(quoted=quoted)
+    reply = _pick(OPINION_TEMPLATES[style], history).format(
+        quoted=quoted,
+        quoted_mid=quoted_mid,
+    )
     extra = _opinion_extra(text, history)
     if extra:
         reply = f"{reply} {extra}"
 
-    # Use history as context, not as a second therapy prompt.
     if prior and random.random() < 0.35:
         reply = f"{reply} {_pick(HISTORY_TEMPLATES, history).format(quoted_prior=_quoted(prior[-1]))}"
 
-    # Don't ask a question every turn; that creates circular loops.
-    if not _last_bot_asked_question(history) and random.random() < 0.4:
+    if not _last_bot_asked_question(history) and random.random() < 0.45:
         reply = f"{reply} {_pick(FOLLOW_UPS, history)}"
 
     return reply
@@ -287,7 +300,7 @@ def generate_response(history, user_message, search_result) -> str:
 def respond(history, user_message: str) -> str:
     text = (user_message or "").strip()
     if not text:
-        return "Send a take or a question and I'll respond."
+        return "Share a thought, a preference, or a question, and I'll meet you there."
 
     if UNSAFE_PATTERN.search(text):
         return UNSAFE_RESPONSE
@@ -304,6 +317,7 @@ def chat(message, history):
 
 demo = gr.ChatInterface(
     fn=chat,
+    chatbot=gr.Chatbot(height=500, show_copy_button=False),
     title="PerspectiveBot Demo",
     description="A mini chatbot that helps people explore alternative viewpoints safely.",
     examples=[
@@ -311,7 +325,20 @@ demo = gr.ChatInterface(
         "Why do some people prefer working from home?",
         "What is the capital of France?",
     ],
+    analytics_enabled=False,
+    cache_examples=False,
 )
 
 if __name__ == "__main__":
-    demo.launch()
+    launch_kwargs = {
+        "share": False,
+        "show_api": False,
+        "quiet": True,
+        "inbrowser": False,
+        "show_error": True,
+    }
+    # Spaces sets GRADIO_SERVER_NAME=0.0.0.0. Locally, bind IPv4 loopback.
+    if "GRADIO_SERVER_NAME" not in os.environ:
+        launch_kwargs["server_name"] = "127.0.0.1"
+        launch_kwargs["server_port"] = int(os.environ.get("GRADIO_SERVER_PORT", "7860"))
+    demo.launch(**launch_kwargs)
