@@ -1,14 +1,31 @@
 # PerspectiveBot
 
-PerspectiveBot is a small Gradio chatbot that helps people explore alternative
-viewpoints in a calm, non-judgmental way. It is designed to run locally with a
-single command and to deploy on Hugging Face Spaces.
+PerspectiveBot is a multi-turn Gradio chatbot that explains why people
+disagree. It keeps short-term memory in the session, varies tone and
+sentence shape, and can later use a search hook for facts.
 
 ## Features
 
-- Simple text-in, text-out chat interface
-- A keyword safety check that declines requests involving harm, violence, or illegal activity
-- Perspective-expanding replies that affirm curiosity, explain why people differ, and invite reflection
+- Multi-turn session memory (not saved to disk)
+- Varied styles: straightforward, explanatory, analytical, curious, humorous
+- Quoted references whenever the bot repeats the user's wording
+- Real explanations (biology, culture, psychology, preference) instead of looping reflection
+- A `search_online()` hook for factual questions (returns None until you connect an API)
+- A keyword safety check for harm, violence, or illegal activity
+
+## How the chatbot works
+
+1. Each browser session keeps chat history and passes it into `respond()`.
+2. Unsafe messages get a fixed safety reply.
+3. Factual questions call `search_online()`. Data is summarized and cited when sources exist. `None` produces: "Hmm, that's a great point. You've stumped me! I currently don't know."
+4. Opinions get an acknowledgment, an explanation, and only sometimes a follow-up question.
+5. If the bot restates your words, those words appear in quotation marks.
+
+## Connect `search_online()` to a real API
+
+Edit `search_online()` in `app.py`. Return a string or a dict such as
+`{"answer": "...", "sources": [{"title": "...", "url": "..."}]}`.
+You can call Bing, Google, Wikipedia, or another API there.
 
 ## Run locally
 
